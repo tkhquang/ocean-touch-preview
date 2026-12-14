@@ -140,10 +140,10 @@
 
   <symbol id="jellyfish" viewBox="0 0 120 170">
     <g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round">
-      <path d="M18,62 C14,90 24,110 16,140"/>
-      <path d="M34,64 C30,96 40,118 32,156"/>
-      <path d="M86,64 C90,96 80,118 88,156"/>
-      <path d="M102,62 C106,90 96,110 104,140"/>
+      <path d="M18,62 C15,80 22,92 17,110"/>
+      <path d="M34,64 C31,84 38,98 33,118"/>
+      <path d="M86,64 C89,84 82,98 87,118"/>
+      <path d="M102,62 C105,80 98,92 103,110"/>
     </g>
     <g fill="none" stroke="#ffc2de" stroke-opacity=".75" stroke-width="6" stroke-linecap="round">
       <path d="M52,62 C46,90 60,112 50,150"/>
@@ -186,7 +186,7 @@
     <path d="M1530,320 C1542,276 1514,236 1530,190 C1540,160 1522,132 1532,104" fill="none" stroke="#25784f" stroke-width="10" stroke-linecap="round"/>
   </g>
   <g fill="none" stroke-linecap="round">
-    <path d="M430,300 L430,240 M430,262 L404,226 M430,252 L458,214 M404,226 L394,200 M458,214 L472,190 M430,240 L432,206" stroke="#ff7f6e" stroke-width="14"/>
+    <path d="M250,300 L250,240 M250,262 L224,226 M250,252 L278,214 M224,226 L214,200 M278,214 L292,190 M250,240 L252,206" stroke="#ff7f6e" stroke-width="14"/>
     <path d="M1150,300 L1150,236 M1150,258 L1122,220 M1150,248 L1178,212 M1122,220 L1114,196 M1178,212 L1192,188" stroke="#c85a9e" stroke-width="13"/>
     <path d="M820,300 L820,256 M820,270 L800,240 M820,262 L842,232" stroke="#f4a259" stroke-width="12"/>
   </g>
@@ -203,8 +203,8 @@
   <path d="M1380,286 l5,-11 l5,11 l12,1 l-9,7 l3,11 l-11,-6 l-11,6 l3,-11 l-9,-7 Z" fill="#f6b04d"/>
 </svg>
 
-<section id="home" class="view active" aria-label="Home"></section>
-<section id="bio" class="view" aria-label="Marine Biodiversity">
+<section id="home" class="view active" aria-labelledby="homeTitle"></section>
+<section id="bio" class="view" aria-labelledby="bioTitle" inert>
   <header class="bio-title">
     <h2 id="bioTitle"></h2>
     <p class="hint" id="hint"></p>
@@ -223,14 +223,22 @@
 
 <div id="modal" class="modal" hidden>
   <div class="backdrop" data-close></div>
-  <article class="card" role="dialog" aria-modal="true" aria-labelledby="spName">
+  <article class="card" role="dialog" aria-modal="true" aria-labelledby="spName" tabindex="-1">
     <button class="close" type="button" data-close></button>
     <div class="photo"><div id="spArt"></div><span class="chip" id="spChip"></span></div>
     <div class="info">
       <h3 id="spName"></h3>
       <p class="sci" id="spSci"></p>
+      <dl class="stats" id="spStats"></dl>
       <p class="fact" id="spFact"></p>
-      <p class="note" id="spNote"></p>
+      <div class="card-foot">
+        <button type="button" id="cardLang" class="ctl-btn"></button>
+        <div class="card-nav">
+          <button class="nav-btn" id="prevSp" type="button"></button>
+          <span class="nav-count" id="spCount" dir="ltr"></span>
+          <button class="nav-btn" id="nextSp" type="button"></button>
+        </div>
+      </div>
     </div>
   </article>
 </div>

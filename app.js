@@ -19,7 +19,10 @@
     survey: '<rect x="10" y="7" width="28" height="36" rx="4"/><path d="M18 7V5.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V7"/><path d="M16 20l3 3 5-6M27 21h6M16 32l3 3 5-6M27 33h6"/>',
     home: '<path d="M5 23 24 7l19 16"/><path d="M10 19v22h10V30h8v11h10V19"/>',
     full: '<path d="M6 17V6h11M31 6h11v11M42 31v11H31M17 42H6V31"/>',
-    close: '<path d="M12 12l24 24M36 12 12 36"/>'
+    exitFull: '<path d="M17 6v11H6M42 17H31V6M31 42V31h11M6 31h11v11"/>',
+    close: '<path d="M12 12l24 24M36 12 12 36"/>',
+    prev: '<path d="M29 12 17 24l12 12"/>',
+    next: '<path d="M19 12l12 12-12 12"/>'
   };
   const ART = {
     turtle: "0 0 200 140",
@@ -36,7 +39,7 @@
   /* ---------- Build the home page ---------- */
   const home = $("#home");
   home.innerHTML =
-    `<div class="logos">${'<div class="logo-slot" data-ui="logo"></div>'.repeat(C.home.logoSlots)}</div>` +
+    `<div class="logos">${Array.from({ length: C.home.logoSlots }, (_, i) => `<div class="logo-slot" data-logo="${i}"></div>`).join("")}</div>` +
     `<header class="hero"><h1 id="homeTitle"></h1><p class="sub" id="homeSub"></p></header>` +
     `<nav class="main-icons"></nav><nav class="small-icons"></nav>`;
 
@@ -72,8 +75,7 @@
     b.type = "button";
     b.className = "creature " + (s.motion || "glide");
     b.style.setProperty("--delay", `${-i * 1.7}s`);
-    if (s.halo) b.style.setProperty("--halo", s.halo);
-    b.innerHTML = `<span class="swim"><span class="halo"></span>${art(s.art)}</span>`;
+    b.innerHTML = `<span class="swim">${art(s.art)}<span class="tag"><span class="dot"></span><span class="tag-text"></span></span></span>`;
     b.addEventListener("click", () => openSpecies(s));
     scene.appendChild(b);
     return { el: b, s };
@@ -101,6 +103,10 @@
 
   /* ---------- Background fish schools ---------- */
   const school = $(".school");
+  const flock = [
+    [0, 14, 1], [34, 4, 0.88], [62, 18, 0.94], [94, 8, 0.78],
+    [24, 34, 0.82], [58, 42, 1.05], [88, 30, 0.9], [118, 20, 0.74], [108, 46, 0.8]
+  ];
   [
     { top: "18%", dur: 46, delay: -10, scale: 1 },
     { top: "56%", dur: 60, delay: -38, scale: 0.75 }
@@ -111,7 +117,9 @@
     d.style.animationDuration = `${g.dur}s`;
     d.style.animationDelay = `${g.delay}s`;
     d.style.scale = g.scale;
-    d.innerHTML = '<svg viewBox="0 0 40 20" fill="currentColor"><use href="#tinyfish"></use></svg>'.repeat(9);
+    d.innerHTML = flock
+      .map(([x, y, sc]) => `<svg style="left:${x}px;top:${y}px;width:${Math.round(28 * sc)}px;height:${Math.round(14 * sc)}px" viewBox="0 0 40 20" fill="currentColor"><use href="#tinyfish"></use></svg>`)
+      .join("");
     school.appendChild(d);
   });
 
@@ -131,17 +139,26 @@
   function render() {
     root.lang = lang;
     root.dir = lang === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-ui]").forEach((n) => (n.textContent = ui(n.dataset.ui)));
+    const logos = ui("logos");
+    document.querySelectorAll("[data-logo]").forEach((n) => (n.textContent = logos[Number(n.dataset.logo)] || logos[0]));
     $("#homeTitle").textContent = tr(C.home.title);
     $("#homeSub").textContent = tr(C.home.subtitle);
     iconButtons.forEach(({ el, it }) => (el.querySelector(".icon-label").textContent = tr(it.label)));
-    creatures.forEach(({ el, s }) => el.setAttribute("aria-label", tr(s.name)));
+    creatures.forEach(({ el, s }) => {
+      el.setAttribute("aria-label", tr(s.name));
+      el.querySelector(".tag-text").textContent = tr(s.name);
+    });
     $("#bioTitle").textContent = tr(C.bio.title);
-    $("#hint").textContent = ui("hint");
-    $("#langBtn").textContent = ui("langSwitch");
-    $("#langBtn").setAttribute("lang", lang === "ar" ? "en" : "ar");
-    $("#fullBtn").innerHTML = icon("full");
-    $("#fullBtn").setAttribute("aria-label", ui("full"));
+    updateHint();
+    for (const btn of [$("#langBtn"), $("#cardLang")]) {
+      btn.textContent = ui("langSwitch");
+      btn.lang = lang === "ar" ? "en" : "ar";
+    }
+    syncFull();
+    $("#prevSp").innerHTML = icon("prev");
+    $("#prevSp").setAttribute("aria-label", ui("prev"));
+    $("#nextSp").innerHTML = icon("next");
+    $("#nextSp").setAttribute("aria-label", ui("next"));
     $("#homeBtn").innerHTML = `${icon("home")}<span>${ui("home")}</span>`;
     $("#badge").textContent = ui("badge");
     $(".modal .close").innerHTML = icon("close");
@@ -150,13 +167,17 @@
   }
 
   function setLang(l) {
+    dismissToast();
     lang = l;
     render();
   }
 
   /* ---------- Navigation ---------- */
   function show(v) {
+    dismissToast();
     document.body.dataset.view = v;
+    home.inert = v !== "home";
+    $("#bio").inert = v !== "bio";
     $("#home").classList.toggle("active", v === "home");
     $("#bio").classList.toggle("active", v === "bio");
     if (v !== "bio") closeSpecies(true);
@@ -165,28 +186,72 @@
   /* ---------- Species pop-up ---------- */
   const modal = $("#modal");
   let closeTimer = 0;
+  const seen = new Set();
+
+  function updateHint() {
+    $("#hint").textContent = seen.size
+      ? ui("progress").replace("{n}", seen.size).replace("{total}", C.species.length).replace("{final}", C.finalSpeciesCount)
+      : ui("hint");
+  }
 
   function fillSpecies(s) {
-    $("#spArt").innerHTML = art(s.art);
-    $("#spChip").textContent = ui("photo");
+    const panel = $("#spArt");
+    const chip = $("#spChip");
+    panel.innerHTML = art(s.art);
+    chip.textContent = ui("drawing");
+    if (s.photo) {
+      const img = new Image();
+      img.alt = tr(s.name);
+      if (s.photoPos) img.style.objectPosition = s.photoPos;
+      img.onload = () => {
+        if (current !== s || img.alt !== tr(s.name)) return;
+        panel.replaceChildren(img);
+        chip.textContent = ui("photo");
+      };
+      img.src = s.photo;
+    }
     $("#spName").textContent = tr(s.name);
     $("#spSci").innerHTML = `${ui("sci")}: <i dir="ltr" lang="la">${s.scientific}</i>`;
+    $("#spStats").innerHTML = s.stats
+      ? ["length", "diet", "habitat"].map((k) => `<div class="stat"><dt>${ui(k)}</dt><dd>${tr(s.stats[k])}</dd></div>`).join("")
+      : "";
     $("#spFact").textContent = tr(s.fact);
-    $("#spNote").textContent = ui("sample");
+    $("#spCount").textContent = `${C.species.indexOf(s) + 1} / ${C.species.length}`;
+    $(".info").scrollTop = 0;
   }
 
   function openSpecies(s) {
     clearTimeout(closeTimer);
     current = s;
+    seen.add(s.id);
+    creatures.find((c) => c.s === s).el.classList.add("seen");
+    updateHint();
+    for (const el of [home, $("#bio"), $("#topbar"), $("#homeBtn")]) el.inert = true;
     fillSpecies(s);
     modal.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("open")));
-    modal.querySelector(".close").focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (current === s) modal.classList.add("open");
+    }));
+    modal.querySelector(".card").focus({ preventScroll: true });
   }
+
+  function stepSpecies(delta) {
+    if (!current) return;
+    const i = C.species.indexOf(current);
+    openSpecies(C.species[(i + delta + C.species.length) % C.species.length]);
+  }
+  $("#prevSp").addEventListener("click", () => stepSpecies(-1));
+  $("#nextSp").addEventListener("click", () => stepSpecies(1));
 
   function closeSpecies(instant) {
     if (!current) return;
+    const trigger = creatures.find(({ s }) => s === current).el;
     current = null;
+    const inScene = document.body.dataset.view === "bio";
+    home.inert = inScene;
+    $("#bio").inert = !inScene;
+    $("#topbar").inert = $("#homeBtn").inert = false;
+    if (inScene && !instant) trigger.focus({ preventScroll: true });
     modal.classList.remove("open");
     clearTimeout(closeTimer);
     if (instant) modal.hidden = true;
@@ -200,6 +265,11 @@
   /* ---------- Toast ---------- */
   const toastEl = $("#toast");
   let toastTimer = 0;
+  function dismissToast() {
+    clearTimeout(toastTimer);
+    toastEl.classList.remove("show");
+    toastEl.textContent = "";
+  }
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
@@ -209,10 +279,17 @@
 
   /* ---------- Controls ---------- */
   $("#langBtn").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
+  $("#cardLang").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
   $("#homeBtn").addEventListener("click", () => show("home"));
 
   const fullBtn = $("#fullBtn");
   if (!document.fullscreenEnabled) fullBtn.hidden = true;
+  function syncFull() {
+    const on = Boolean(document.fullscreenElement);
+    fullBtn.innerHTML = icon(on ? "exitFull" : "full");
+    fullBtn.setAttribute("aria-label", ui(on ? "exitFull" : "full"));
+  }
+  document.addEventListener("fullscreenchange", syncFull);
   fullBtn.addEventListener("click", () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen().catch(() => {});
@@ -220,6 +297,9 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeSpecies(false);
+    if (!current) return;
+    if (e.key === "ArrowRight") stepSpecies(lang === "ar" ? -1 : 1);
+    if (e.key === "ArrowLeft") stepSpecies(lang === "ar" ? 1 : -1);
   });
 
   /* ---------- Kiosk safety: no zoom, no long-press menus ---------- */
@@ -239,8 +319,8 @@
   function resetIdle() {
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
-      closeSpecies(false);
-      show("home");
+      closeSpecies(true);
+      if (document.body.dataset.view !== "home") show("home");
       if (lang !== C.defaultLang) setLang(C.defaultLang);
     }, C.idleSeconds * 1000);
   }
@@ -410,6 +490,7 @@
   render();
   resetIdle();
   requestAnimationFrame(frame);
+  window.addEventListener("load", () => C.species.forEach((s) => s.photo && (new Image().src = s.photo)));
 
   // Shortcuts for review links: #bio, #ar, #open=turtle
   const tags = window.location.hash.slice(1).split("&");
