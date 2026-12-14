@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ocean Touchscreen Concept Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="home">
+
+<!-- Artwork sprite: placeholder species drawn as vector art -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cfBody" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff9124"/>
+      <stop offset=".55" stop-color="#e4630f"/>
+      <stop offset="1" stop-color="#4a2210"/>
+    </linearGradient>
+    <clipPath id="cfClip">
+      <path d="M24,50 C38,22 92,14 126,28 C142,35 150,44 152,50 C150,57 142,65 126,72 C92,86 38,78 24,50 Z"/>
+    </clipPath>
+    <linearGradient id="grBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e5034"/>
+      <stop offset=".6" stop-color="#9a7550"/>
+      <stop offset="1" stop-color="#d6b48a"/>
+    </linearGradient>
+    <linearGradient id="wsBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f4b68"/>
+      <stop offset=".7" stop-color="#46698a"/>
+      <stop offset="1" stop-color="#5d7f9c"/>
+    </linearGradient>
+    <radialGradient id="jellyBell" cx=".45" cy=".35" r=".7">
+      <stop offset="0" stop-color="#eef6ff" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#bcd6f5" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#8fb6e8" stop-opacity=".35"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8aa24a"/>
+      <stop offset="1" stop-color="#55702b"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="turtle" viewBox="0 0 200 140">
+    <g fill="#8fb06c" stroke="#4f6b38" stroke-width="2" stroke-linejoin="round">
+      <path d="M122,48 C138,16 168,4 190,10 C178,24 156,42 138,58 Z"/>
+      <path d="M122,92 C138,124 168,136 190,130 C178,116 156,98 138,82 Z"/>
+      <path d="M52,52 C40,36 24,32 14,38 C24,46 38,54 50,62 Z"/>
+      <path d="M52,88 C40,104 24,108 14,102 C24,94 38,86 50,78 Z"/>
+      <path d="M32,66 L12,70 L32,74 Z"/>
+      <ellipse cx="164" cy="70" rx="22" ry="15"/>
+    </g>
+    <g fill="#5e7d45" opacity=".55">
+      <circle cx="160" cy="22" r="3"/><circle cx="172" cy="16" r="2.5"/><circle cx="160" cy="118" r="3"/>
+      <circle cx="172" cy="124" r="2.5"/><circle cx="160" cy="76" r="3"/><circle cx="168" cy="80" r="2"/>
+    </g>
+    <circle cx="175" cy="65" r="3.2" fill="#1b2a12"/>
+    <ellipse cx="96" cy="70" rx="62" ry="44" fill="#4f6828" stroke="#3a4e1e" stroke-width="3"/>
+    <ellipse cx="96" cy="70" rx="55" ry="38" fill="url(#shell)"/>
+    <g fill="none" stroke="#3a4e1e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M66,70 L76,56 L94,56 L104,70 L94,84 L76,84 Z"/>
+      <path d="M104,70 L114,56 L130,58 L140,70 L130,82 L114,84 Z"/>
+      <path d="M66,70 L46,64 M66,70 L46,76 M76,56 L70,36 M94,56 L98,34 M114,56 L120,36 M130,58 L142,44 M76,84 L70,104 M94,84 L98,106 M114,84 L120,104 M130,82 L142,96 M140,70 L151,70"/>
+    </g>
+    <ellipse cx="84" cy="48" rx="22" ry="6" fill="#d9e8a8" opacity=".28"/>
+  </symbol>
+
+  <symbol id="whaleshark" viewBox="0 0 320 130">
+    <path d="M36,64 C24,46 14,26 4,10 C14,36 18,52 16,64 C18,76 14,92 4,120 C16,102 26,84 36,68 Z" fill="#2f4b68"/>
+    <path d="M150,34 L170,6 L186,33 Z" fill="#2f4b68"/>
+    <path d="M96,40 L104,25 L113,40 Z" fill="#2f4b68"/>
+    <path d="M200,86 L182,122 L230,88 Z" fill="#2a445f"/>
+    <path d="M34,64 C60,40 100,32 160,32 C230,32 280,42 308,58 C314,62 313,68 306,71 C280,84 230,92 160,92 C100,92 58,86 34,68 Z" fill="url(#wsBody)"/>
+    <path d="M50,74 C90,84 130,88 180,88 C235,88 278,80 304,70 C280,84 230,92 160,92 C100,92 66,86 50,74 Z" fill="#d6e2ea"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2">
+      <path d="M70,52 C120,44 200,42 282,52"/>
+      <path d="M80,64 C130,58 210,58 286,64"/>
+    </g>
+    <g fill="#e9f2f7">
+      <circle cx="70" cy="51" r="2.4"/><circle cx="84" cy="59" r="2.8"/><circle cx="98" cy="47" r="2.4"/>
+      <circle cx="100" cy="67" r="2.8"/><circle cx="114" cy="55" r="3"/><circle cx="128" cy="44" r="2.4"/>
+      <circle cx="130" cy="65" r="3"/><circle cx="144" cy="53" r="3"/><circle cx="158" cy="42" r="2.4"/>
+      <circle cx="160" cy="63" r="3"/><circle cx="174" cy="51" r="3"/><circle cx="188" cy="41" r="2.4"/>
+      <circle cx="190" cy="61" r="3"/><circle cx="204" cy="49" r="3"/><circle cx="218" cy="41" r="2.4"/>
+      <circle cx="220" cy="59" r="3"/><circle cx="234" cy="49" r="2.8"/><circle cx="246" cy="41" r="2.2"/>
+      <circle cx="244" cy="62" r="2.4"/><circle cx="272" cy="47" r="2.1"/><circle cx="276" cy="63" r="1.9"/>
+      <circle cx="86" cy="72" r="2.2"/><circle cx="118" cy="75" r="2.2"/><circle cx="150" cy="76" r="2.2"/>
+      <circle cx="182" cy="75" r="2.2"/><circle cx="212" cy="72" r="2.2"/>
+    </g>
+    <g fill="none" stroke="#22384f" stroke-width="2" stroke-linecap="round">
+      <path d="M262,52 C258,60 258,68 262,76"/>
+      <path d="M254,52 C250,60 250,68 254,76"/>
+      <path d="M246,53 C242,61 242,68 246,75"/>
+    </g>
+    <circle cx="287" cy="58" r="3" fill="#0e1a26"/>
+    <path d="M294,70 C302,69 307,66 309,63" fill="none" stroke="#1c2e40" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="clownfish" viewBox="0 0 160 100">
+    <path d="M28,50 C18,36 10,30 4,30 C8,42 8,58 4,70 C10,70 18,64 28,50 Z" fill="#f5a128" stroke="#1d1d1d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M54,28 C66,10 96,8 114,24 C96,22 74,24 54,30 Z" fill="#f5a128" stroke="#1d1d1d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M70,76 C78,92 94,94 102,80 Z" fill="#f5a128" stroke="#1d1d1d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24,50 C38,22 92,14 126,28 C142,35 150,44 152,50 C150,57 142,65 126,72 C92,86 38,78 24,50 Z" fill="url(#cfBody)" stroke="#1d1d1d" stroke-width="2"/>
+    <g clip-path="url(#cfClip)" fill="#ffffff" stroke="#1d1d1d" stroke-width="2.5">
+      <path d="M108,12 C118,36 118,64 108,90 L96,90 C104,64 104,36 96,12 Z"/>
+      <path d="M72,8 C80,36 80,64 72,94 L58,94 C66,64 66,36 58,8 Z"/>
+      <path d="M36,18 C40,40 40,60 36,82 L27,82 C31,60 31,40 27,18 Z"/>
+    </g>
+    <path d="M118,56 C110,62 106,70 108,75 C116,71 122,65 124,58 Z" fill="#f8b54d" stroke="#1d1d1d" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="134" cy="44" r="6" fill="#ffffff" stroke="#1d1d1d" stroke-width="1.5"/>
+    <circle cx="135" cy="44" r="3.3" fill="#111111"/>
+    <path d="M146,55 C149,56 151,54 152,51" fill="none" stroke="#1d1d1d" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="grouper" viewBox="0 0 210 120">
+    <path d="M30,60 C18,40 8,36 2,40 C6,52 6,68 2,80 C8,84 18,80 30,60 Z" fill="#7a5a3a"/>
+    <path d="M52,36 L60,18 L70,30 L80,14 L90,28 L100,12 L110,27 L120,14 L130,28 L140,20 L150,34 C120,26 84,26 52,36 Z" fill="#6b4d30"/>
+    <path d="M80,84 C86,98 100,102 112,92 Z" fill="#7a5a3a"/>
+    <path d="M28,60 C42,30 112,20 162,32 C182,38 196,50 202,60 C196,70 182,80 162,86 C112,98 42,90 28,60 Z" fill="url(#grBody)"/>
+    <g fill="#4a3320" opacity=".28">
+      <ellipse cx="78" cy="52" rx="12" ry="8"/><ellipse cx="112" cy="48" rx="12" ry="9"/>
+      <ellipse cx="146" cy="50" rx="10" ry="8"/><ellipse cx="96" cy="70" rx="10" ry="6"/>
+    </g>
+    <g fill="#ef8a3c">
+      <circle cx="60" cy="52" r="3"/><circle cx="72" cy="64" r="3.4"/><circle cx="84" cy="45" r="3"/>
+      <circle cx="96" cy="58" r="3.4"/><circle cx="100" cy="75" r="3"/><circle cx="110" cy="43" r="3"/>
+      <circle cx="122" cy="56" r="3.4"/><circle cx="132" cy="70" r="3"/><circle cx="136" cy="42" r="3"/>
+      <circle cx="148" cy="56" r="3.4"/><circle cx="158" cy="44" r="3"/><circle cx="160" cy="70" r="3"/>
+      <circle cx="171" cy="61" r="2.8"/><circle cx="186" cy="67" r="2.4"/><circle cx="76" cy="78" r="2.6"/>
+      <circle cx="118" cy="82" r="2.6"/>
+    </g>
+    <path d="M122,66 C114,78 114,88 120,92 C128,84 134,74 134,66 Z" fill="#8a6a45"/>
+    <circle cx="176" cy="48" r="6.2" fill="#f3e2b3"/>
+    <circle cx="177" cy="48" r="3.2" fill="#1a120a"/>
+    <path d="M188,65 C196,67 203,64 204,60" fill="none" stroke="#4a3320" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="jellyfish" viewBox="0 0 120 170">
+    <g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round">
+      <path d="M18,62 C14,90 24,110 16,140"/>
+      <path d="M34,64 C30,96 40,118 32,156"/>
+      <path d="M86,64 C90,96 80,118 88,156"/>
+      <path d="M102,62 C106,90 96,110 104,140"/>
+    </g>
+    <g fill="none" stroke="#ffc2de" stroke-opacity=".75" stroke-width="6" stroke-linecap="round">
+      <path d="M52,62 C46,90 60,112 50,150"/>
+      <path d="M68,62 C74,90 60,112 70,150"/>
+    </g>
+    <path d="M8,62 C8,18 112,18 112,62 C104,60 98,67 88,63 C78,69 68,61 60,67 C52,61 42,69 32,63 C22,67 16,60 8,62 Z" fill="url(#jellyBell)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.5"/>
+    <g fill="none" stroke="#ff96c8" stroke-opacity=".85" stroke-width="4">
+      <circle cx="60" cy="33" r="7"/><circle cx="47" cy="45" r="7"/>
+      <circle cx="73" cy="45" r="7"/><circle cx="60" cy="56" r="6"/>
+    </g>
+    <path d="M22,42 C26,30 38,23 52,22" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="tinyfish" viewBox="0 0 40 20">
+    <path d="M2,10 C8,3 20,2 30,7 L38,2 L36,10 L38,18 L30,13 C20,18 8,17 2,10 Z"/>
+  </symbol>
+</svg>
+
+<div class="ocean" aria-hidden="true"></div>
+<div class="rays" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<canvas id="caustics" class="fx" aria-hidden="true"></canvas>
+<div class="school" aria-hidden="true"></div>
+
+<svg class="seabed" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0,200 C200,160 400,190 600,170 C800,150 1000,190 1200,165 C1400,145 1500,175 1600,160 L1600,320 L0,320 Z" fill="#0a4567" opacity=".85"/>
+  <g class="sway" style="animation-delay:-1s">
+    <path d="M90,320 C76,262 112,222 94,160 C84,120 106,90 98,44" fill="none" stroke="#2e8a5c" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="108" cy="120" rx="16" ry="6" fill="#3aa06b" transform="rotate(-30 108 120)"/>
+    <ellipse cx="82" cy="200" rx="16" ry="6" fill="#3aa06b" transform="rotate(30 82 200)"/>
+  </g>
+  <g class="sway" style="animation-delay:-3s">
+    <path d="M140,320 C152,270 124,230 140,180 C150,150 132,120 142,90" fill="none" stroke="#25784f" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="128" cy="160" rx="14" ry="5" fill="#2f9160" transform="rotate(30 128 160)"/>
+  </g>
+  <g class="sway" style="animation-delay:-2s">
+    <path d="M1470,320 C1456,262 1492,222 1474,160 C1464,120 1486,90 1478,54" fill="none" stroke="#2e8a5c" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="1488" cy="130" rx="16" ry="6" fill="#3aa06b" transform="rotate(-30 1488 130)"/>
+  </g>
+  <g class="sway" style="animation-delay:-4s">
+    <path d="M1530,320 C1542,276 1514,236 1530,190 C1540,160 1522,132 1532,104" fill="none" stroke="#25784f" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M430,300 L430,240 M430,262 L404,226 M430,252 L458,214 M404,226 L394,200 M458,214 L472,190 M430,240 L432,206" stroke="#ff7f6e" stroke-width="14"/>
+    <path d="M1150,300 L1150,236 M1150,258 L1122,220 M1150,248 L1178,212 M1122,220 L1114,196 M1178,212 L1192,188" stroke="#c85a9e" stroke-width="13"/>
+    <path d="M820,300 L820,256 M820,270 L800,240 M820,262 L842,232" stroke="#f4a259" stroke-width="12"/>
+  </g>
+  <path d="M980,300 C960,240 990,200 1030,196 C1070,200 1098,240 1078,300 Z" fill="#e05d8b" opacity=".75"/>
+  <g fill="none" stroke="#ff9cbd" stroke-opacity=".55" stroke-width="2">
+    <path d="M1029,300 L1029,200 M1029,300 L995,222 M1029,300 L1063,222 M1029,300 L978,262 M1029,300 L1080,262"/>
+  </g>
+  <ellipse cx="640" cy="292" rx="70" ry="26" fill="#1c3a50"/>
+  <ellipse cx="700" cy="300" rx="44" ry="18" fill="#244a63"/>
+  <ellipse cx="1300" cy="296" rx="60" ry="22" fill="#1c3a50"/>
+  <path d="M0,272 C250,250 450,286 700,266 C950,246 1200,282 1600,258 L1600,320 L0,320 Z" fill="#d8bf8a"/>
+  <path d="M0,290 C300,276 520,300 800,288 C1080,276 1300,298 1600,284 L1600,320 L0,320 Z" fill="#e8d3a2"/>
+  <path d="M560,292 l7,-15 l7,15 l16,1 l-12,10 l4,15 l-15,-8 l-15,8 l4,-15 l-12,-10 Z" fill="#f08a3e"/>
+  <path d="M1380,286 l5,-11 l5,11 l12,1 l-9,7 l3,11 l-11,-6 l-11,6 l3,-11 l-9,-7 Z" fill="#f6b04d"/>
+</svg>
+
+<section id="home" class="view active" aria-label="Home"></section>
+<section id="bio" class="view" aria-label="Marine Biodiversity">
+  <header class="bio-title">
+    <h2 id="bioTitle"></h2>
+    <p class="hint" id="hint"></p>
+  </header>
+  <div class="scene" id="scene"></div>
+</section>
+
+<canvas id="bubbles" class="fx" aria-hidden="true"></canvas>
+
+<div id="topbar">
+  <button id="langBtn" class="ctl-btn" type="button"></button>
+  <button id="fullBtn" class="ctl-btn icon-only" type="button"></button>
+</div>
+<button id="homeBtn" class="ctl-btn" type="button"></button>
+<div id="badge"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="backdrop" data-close></div>
+  <article class="card" role="dialog" aria-modal="true" aria-labelledby="spName">
+    <button class="close" type="button" data-close></button>
+    <div class="photo"><div id="spArt"></div><span class="chip" id="spChip"></span></div>
+    <div class="info">
+      <h3 id="spName"></h3>
+      <p class="sci" id="spSci"></p>
+      <p class="fact" id="spFact"></p>
+      <p class="note" id="spNote"></p>
+    </div>
+  </article>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
